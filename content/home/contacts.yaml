@@ -7,3 +7,6 @@ contacts:
 
   - platform: LinkedIn
     url: https://www.linkedin.com/in/john-toniutti/
+
+  - platform: GPG
+    url: /gpg/
