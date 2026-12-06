@@ -47,11 +47,9 @@
   gap: 0.5rem;
   padding: 0.4rem;
   border-radius: var(--radius-pill);
-  background: var(--nav-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--nav-border);
-  box-shadow: var(--nav-shadow);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 
   @media (max-width: 600px) {
     gap: 0.25rem;
@@ -99,7 +97,6 @@
 
   &:hover {
     @include accent-fill;
-    transform: translateY(-1px);
     text-decoration: none;
   }
 

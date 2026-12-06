@@ -1,5 +1,4 @@
 // -------------- SHARED PATTERNS -------------- //
-// The same "raise it and glow" hover treatment is used by nav buttons, contact icons, cards and the 404 button
 
 @mixin card($shadow: var(--shadow-sm)) {
   background: var(--surface);
@@ -8,8 +7,7 @@
   box-shadow: $shadow;
 }
 
-@mixin lift($x: 0, $y: -2px) {
-  transform: translate($x, $y);
+@mixin lift {
   box-shadow: var(--shadow-md);
 }
 
@@ -17,7 +15,6 @@
   background: var(--accent);
   color: var(--on-accent);
   border-color: transparent;
-  box-shadow: var(--shadow-accent);
 }
 
 // Keyboard-only focus ring. Applied globally in _base.scss; available here for

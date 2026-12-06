@@ -61,9 +61,3 @@ a.photo-frame {
   margin-block-start: 2rem;
   color: var(--text-muted);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  a.photo-frame:hover {
-    transform: none;
-  }
-}

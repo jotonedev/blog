@@ -3,10 +3,10 @@
     {{ $home := site.GetPage "/home" }}
     {{ with $home.Resources.GetMatch "skills.yaml" }}
         {{ $data := .Content | transform.Unmarshal }}
-        <div class="skills-badges">
+        <ul class="skills-list">
             {{ range $data.skills }}
-                <span class="skill-badge">{{ . }}</span>
+                <li class="skills-item">{{ . }}</li>
             {{ end }}
-        </div>
+        </ul>
     {{ end }}
 </section>
