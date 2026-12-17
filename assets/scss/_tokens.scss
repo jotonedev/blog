@@ -29,6 +29,10 @@
   --border-dark: #27272a;
   --border: var(--border-light);
 
+  --border-control-light: #71717a;
+  --border-control-dark: #71717a;
+  --border-control: var(--border-control-light);
+
   --border-subtle-light: #f4f4f5;
   --border-subtle-dark: #1f1f23;
   --border-subtle: var(--border-subtle-light);
@@ -131,6 +135,7 @@
     --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
     --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
     --border: light-dark(var(--border-light), var(--border-dark));
+    --border-control: light-dark(var(--border-control-light), var(--border-control-dark));
     --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
     --text: light-dark(var(--text-light), var(--text-dark));
     --text-body: light-dark(var(--text-body-light), var(--text-body-dark));
@@ -182,6 +187,7 @@
     --surface-subtle: var(--surface-subtle-dark);
     --surface-muted: var(--surface-muted-dark);
     --border: var(--border-dark);
+    --border-control: var(--border-control-dark);
     --border-subtle: var(--border-subtle-dark);
 
     --text: var(--text-dark);

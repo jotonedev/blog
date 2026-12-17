@@ -56,7 +56,7 @@
   min-inline-size: 44px;
   min-block-size: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   background: var(--surface-subtle);
   color: var(--text-body);
   text-decoration: none;
@@ -342,7 +342,7 @@
     text-decoration: none;
 
     .project-card {
-      border-color: var(--text-subtle);
+      border-color: var(--text-muted);
       @include lift;
     }
   }
