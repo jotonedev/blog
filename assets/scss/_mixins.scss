@@ -38,3 +38,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+// Single-line truncation with matching padding and negative margin so outward
+// focus rings (2px outline + 2px offset) on focusable children aren't clipped.
+@mixin truncate-focus-safe($clearance: 4px) {
+  @include truncate;
+  padding: $clearance;
+  margin: -$clearance;
+}

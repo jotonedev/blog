@@ -99,10 +99,6 @@ pre {
   box-shadow: var(--shadow-md);
   font-weight: 600;
   text-decoration: none;
-
-  &:focus {
-    outline: none;
-  }
 }
 
 // Keyboard navigation stays visible; mouse clicks stay clean.
