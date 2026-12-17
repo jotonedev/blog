@@ -1,11 +1,12 @@
 <nav class="top-nav" aria-label="Main">
     <div class="nav-container">
+        {{- $isSection := eq .Kind "section" }}
         {{- $isPosts := eq .Section "posts" }}
         {{- $isPapers := eq .Section "papers" }}
         {{- $isPhotos := eq .Section "photos" }}
         <a href="{{ "/" | relURL }}" class="nav-button{{ if .IsHome }} active{{ end }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
-        <a href="{{ "/posts/" | relURL }}" class="nav-button{{ if $isPosts }} active{{ end }}"{{ if $isPosts }} aria-current="page"{{ end }}>Posts</a>
-        <a href="{{ "/papers/" | relURL }}" class="nav-button{{ if $isPapers }} active{{ end }}"{{ if $isPapers }} aria-current="page"{{ end }}>Papers</a>
-        <a href="{{ "/photos/" | relURL }}" class="nav-button{{ if $isPhotos }} active{{ end }}"{{ if $isPhotos }} aria-current="page"{{ end }}>Photos</a>
+        <a href="{{ "/posts/" | relURL }}" class="nav-button{{ if $isPosts }} active{{ end }}"{{ if and $isPosts $isSection }} aria-current="page"{{ end }}>Posts</a>
+        <a href="{{ "/papers/" | relURL }}" class="nav-button{{ if $isPapers }} active{{ end }}"{{ if and $isPapers $isSection }} aria-current="page"{{ end }}>Papers</a>
+        <a href="{{ "/photos/" | relURL }}" class="nav-button{{ if $isPhotos }} active{{ end }}"{{ if and $isPhotos $isSection }} aria-current="page"{{ end }}>Photos</a>
     </div>
 </nav>
