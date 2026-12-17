@@ -2,10 +2,10 @@
   Renders the photo feed, newest first.
 */ -}}
 
-{{- /* Widths generated for the feed. The container is 880px, so 1760 covers a
+{{- /* Widths generated for the feed. The container is 800px, so 1600 covers a
        2x display; anything wider than the source is skipped rather than upscaled. */ -}}
-{{- $widths := slice 480 880 1760 -}}
-{{- $sizes := "(max-width: 928px) calc(100vw - 3rem), 880px" -}}
+{{- $widths := slice 480 800 1600 -}}
+{{- $sizes := "(max-width: 848px) calc(100vw - 3rem), 800px" -}}
 
 {{- $items := slice -}}
 {{- $photosPage := site.GetPage "/photos" -}}
@@ -98,7 +98,7 @@
          file never has to be published. Pointless when the source is no bigger
          than what the feed already shows. */ -}}
   {{- $full := "" }}
-  {{- if gt $img.Width 880 }}{{ $full = $img.Resize (printf "%dx webp q85" (cond (gt $img.Width 2560) 2560 $img.Width)) }}{{ end }}
+  {{- if gt $img.Width 800 }}{{ $full = $img.Resize (printf "%dx webp q85" (cond (gt $img.Width 2560) 2560 $img.Width)) }}{{ end }}
 
   <figure class="photo-item">
     {{- if $full }}

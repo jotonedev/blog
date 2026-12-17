@@ -6,11 +6,6 @@
   padding-block: 2rem 4rem;
 }
 
-// Pages that need room for imagery opt in with `wide: true` in front matter.
-.w-wide {
-  --max-content-width: 880px;
-}
-
 // Title block shared by every index page (posts, photos, taxonomy lists).
 .page-heading {
   h1 {
