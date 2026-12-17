@@ -24,17 +24,3 @@
   outline-offset: $offset;
   border-radius: $radius;
 }
-
-@mixin clamp-lines($lines) {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: $lines;
-  line-clamp: $lines;
-  overflow: hidden;
-}
-
-@mixin truncate {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}

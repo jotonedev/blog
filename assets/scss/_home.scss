@@ -120,6 +120,7 @@
   align-items: center;
   gap: 1rem;
   padding-block: 0.75rem;
+  block-size: auto;
   min-block-size: 4rem;
 
   &:not(:last-child) {
@@ -177,7 +178,6 @@
   }
 
   .row-title {
-    @include truncate;
     font-size: 0.98rem;
     font-weight: 600;
     margin: 0;
@@ -194,7 +194,6 @@
   }
 
   .row-description {
-    @include truncate;
     font-size: 0.85rem;
     color: var(--text-muted);
     margin: 0.15rem 0 0;
@@ -206,7 +205,7 @@
     color: var(--text-subtle);
     font-weight: 500;
     text-align: end;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   // Fallback for older browsers using media queries
@@ -237,18 +236,11 @@
       text-align: start;
       white-space: normal;
     }
-
-    .row-title,
-    .row-description {
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-    }
   }
 }
 
 // Container query: adapt based on available component width
-@container (max-width: 560px) {
+@container (max-width: 35rem) {
   .row-item {
     display: grid;
     grid-template-columns: 42px 1fr;
@@ -275,13 +267,6 @@
       margin-inline-start: 0;
       text-align: start;
       white-space: normal;
-    }
-
-    .row-title,
-    .row-description {
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
     }
   }
 }
@@ -323,7 +308,8 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: start;
   gap: 1.25rem;
 
   @media (max-width: 600px) {
@@ -352,8 +338,7 @@
   @include card;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  block-size: 100%;
+  block-size: auto;
   transition: var(--transition-card);
 
   @media (forced-colors: active) {
@@ -368,6 +353,8 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    border-start-start-radius: calc(var(--radius-lg) - 1px);
+    border-start-end-radius: calc(var(--radius-lg) - 1px);
 
     img {
       inline-size: 100%;
@@ -393,6 +380,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-inline-size: 0;
     justify-content: space-between;
   }
 
@@ -404,7 +392,6 @@
   }
 
   .project-description {
-    @include clamp-lines(4);
     font-size: 0.84rem;
     color: var(--text-muted);
     margin: 0;
@@ -423,6 +410,9 @@
       aspect-ratio: auto;
       align-self: stretch;
       border-inline-end: 1px solid var(--border-subtle);
+      border-start-start-radius: calc(var(--radius-lg) - 1px);
+      border-start-end-radius: 0;
+      border-end-start-radius: calc(var(--radius-lg) - 1px);
 
       img,
       img.is-contained {
@@ -435,15 +425,11 @@
       padding: 0.7rem 0.85rem;
       justify-content: center;
     }
-
-    .project-description {
-      @include clamp-lines(2);
-    }
   }
 }
 
 // Container query: adapt card presentation based on available card space
-@container (max-width: 360px) {
+@container (max-width: 22.5rem) {
   .project-card {
     flex-direction: row;
     min-block-size: 88px;
@@ -454,6 +440,9 @@
       aspect-ratio: auto;
       align-self: stretch;
       border-inline-end: 1px solid var(--border-subtle);
+      border-start-start-radius: calc(var(--radius-lg) - 1px);
+      border-start-end-radius: 0;
+      border-end-start-radius: calc(var(--radius-lg) - 1px);
 
       img,
       img.is-contained {
@@ -465,10 +454,6 @@
     .project-body {
       padding: 0.7rem 0.85rem;
       justify-content: center;
-    }
-
-    .project-description {
-      @include clamp-lines(2);
     }
   }
 }
