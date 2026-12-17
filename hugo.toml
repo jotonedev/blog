@@ -27,20 +27,12 @@ enableRobotsTXT        = true
     target = "assets"
 
   [[module.mounts]]
-    source = "assets/company"
-    target = "static/company"
-
-  [[module.mounts]]
     source = "layouts"
     target = "layouts"
 
   [[module.mounts]]
     source = "static"
     target = "static"
-
-  [[module.mounts]]
-    source = "images"
-    target = "static/images"
 
   [[module.mounts]]
     source = "images"
