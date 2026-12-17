@@ -94,7 +94,7 @@
     {{- end -}}
   {{- end -}}
   {{- $person := merge $author (dict "description" $desc) -}}
-  {{- with resources.Get "profile.webp" }}{{ $person = merge $person (dict "image" .Permalink) }}{{ end -}}
+  {{- with resources.Get "images/profile.webp" }}{{ $fp := . | fingerprint }}{{ $person = merge $person (dict "image" $fp.Permalink) }}{{ end -}}
   {{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
   {{- $schema = dict
     "@context" "https://schema.org"
