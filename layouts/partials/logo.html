@@ -26,7 +26,13 @@
     {{- if eq .MediaType.SubType "svg" -}}
         {{- $asset = . | minify | fingerprint -}}
     {{- else if eq .ResourceType "image" -}}
-        {{- if gt .Width 84 }}{{ $asset = .Resize "84x webp q85" }}{{ end -}}
+        {{- if gt .Width 84 -}}
+            {{- $asset = .Resize "84x webp q85" -}}
+        {{- else -}}
+            {{- $asset = . | fingerprint -}}
+        {{- end -}}
+    {{- else -}}
+        {{- $asset = . | fingerprint -}}
     {{- end -}}
     <img src="{{ $asset.RelPermalink }}" alt="" width="42" height="42" loading="lazy" decoding="async">
 {{- else -}}

@@ -7,7 +7,7 @@
   X-Frame-Options: DENY
 
 /scss/*
-  Cache-Control: public, max-age=1209600, immutable
+  Cache-Control: public, max-age=31536000, immutable
 
 /images/*
   Cache-Control: public, max-age=31536000, immutable
