@@ -15,22 +15,32 @@
 
 {{- with .Title }}<figure>{{ end -}}
 {{- with $img -}}
-    {{- $main := . -}}
-    {{- if gt .Width 1280 -}}
-        {{- $capped := .Resize "1280x webp q85" -}}
-        {{- if lt (len $capped.Content) (len .Content) }}{{ $main = $capped }}{{ end -}}
-    {{- end -}}
-    {{- $srcset := slice -}}
-    {{- if gt $main.Width 752 -}}
-        {{- $half := $main.Resize "752x webp q85" -}}
-        {{- if lt (len $half.Content) (len $main.Content) -}}
-            {{- $srcset = slice (printf "%s 752w" $half.RelPermalink) (printf "%s %dw" $main.RelPermalink $main.Width) -}}
+    {{- if eq .MediaType.SubType "svg" -}}
+        {{- $svg := . | minify | fingerprint -}}
+        <img src="{{ $svg.RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+    {{- else -}}
+        {{- $main := . -}}
+        {{- $resized := false -}}
+        {{- if gt .Width 1280 -}}
+            {{- $capped := .Resize "1280x webp q85" -}}
+            {{- if lt (len $capped.Content) (len .Content) -}}
+                {{- $main = $capped -}}
+                {{- $resized = true -}}
+            {{- end -}}
         {{- end -}}
+        {{- $mainAsset := cond $resized $main ($main | fingerprint) -}}
+        {{- $srcset := slice -}}
+        {{- if gt $main.Width 752 -}}
+            {{- $half := $main.Resize "752x webp q85" -}}
+            {{- if lt (len $half.Content) (len $main.Content) -}}
+                {{- $srcset = slice (printf "%s 752w" $half.RelPermalink) (printf "%s %dw" $mainAsset.RelPermalink $main.Width) -}}
+            {{- end -}}
+        {{- end -}}
+        <img src="{{ $mainAsset.RelPermalink }}"
+            {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 800px) calc(100vw - 3rem), 752px"{{ end }}
+             width="{{ $main.Width }}" height="{{ $main.Height }}"
+             alt="{{ $alt }}" loading="lazy" decoding="async">
     {{- end -}}
-    <img src="{{ $main.RelPermalink }}"
-        {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 800px) calc(100vw - 3rem), 752px"{{ end }}
-         width="{{ $main.Width }}" height="{{ $main.Height }}"
-         alt="{{ $alt }}" loading="lazy" decoding="async">
 {{- else -}}
     <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 {{- end -}}
