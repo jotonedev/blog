@@ -27,20 +27,12 @@ enableRobotsTXT        = true
     target = "assets"
 
   [[module.mounts]]
-    source = "assets/company"
-    target = "static/company"
-
-  [[module.mounts]]
     source = "layouts"
     target = "layouts"
 
   [[module.mounts]]
     source = "static"
     target = "static"
-
-  [[module.mounts]]
-    source = "images"
-    target = "static/images"
 
   [[module.mounts]]
     source = "images"
@@ -67,7 +59,7 @@ enableRobotsTXT        = true
   priority   = 0.5
 
 [imaging]
-  resampleFilter = "Lanczos"
+  resampleFilter = "CatmullRom"
   bgColor        = "#ffffff"
   [imaging.jpeg]
     quality = 85
@@ -108,7 +100,7 @@ enableRobotsTXT        = true
   description = "Personal blog of John Toniutti"
   keywords    = ["John Toniutti", "jotone", "jotonedev"]
   email       = "contact@jotone.it"
-  socialCard = "social-card.jpg"
+  socialCard = "images/social-card.jpg"
   themeColor = "#18181b"
 
   [params.theme_config]

@@ -6,15 +6,36 @@
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0e">
 
-  {{- /* One stylesheet: compiled, compressed, fingerprinted, SRI-protected. */}}
-  {{- $opts := dict "outputStyle" "compressed" "enableSourceMap" (not hugo.IsProduction) }}
-  {{- $css := resources.Get "scss/main.scss" | css.Sass $opts | fingerprint "sha512" }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- /* Core stylesheet (shared across all routes) + route-specific stylesheet. */}}
+  {{- $opts := dict "outputStyle" "compressed" "enableSourceMap" (not hugo.IsProduction) "silenceDeprecations" (slice "import") }}
+  {{- $core := resources.Get "scss/core.scss" | css.Sass $opts | fingerprint "sha512" }}
+  <link rel="stylesheet" href="{{ $core.RelPermalink }}" integrity="{{ $core.Data.Integrity }}">
+  {{- $routeScss := "" }}
+  {{- if .IsHome }}
+    {{- $routeScss = "scss/home.scss" }}
+  {{- else if eq .Kind "404" }}
+    {{- $routeScss = "scss/404.scss" }}
+  {{- else if eq .Kind "page" }}
+    {{- $routeScss = "scss/post-single.scss" }}
+  {{- else if eq .Kind "section" }}
+    {{- if eq .Section "papers" }}
+      {{- $routeScss = "scss/papers.scss" }}
+    {{- else if eq .Section "photos" }}
+      {{- $routeScss = "scss/photos.scss" }}
+    {{- else }}
+      {{- $routeScss = "scss/posts-list.scss" }}
+    {{- end }}
+  {{- end }}
+  {{- with $routeScss }}
+    {{- $routeCss := resources.Get . | css.Sass $opts | fingerprint "sha512" }}
+  <link rel="stylesheet" href="{{ $routeCss.RelPermalink }}" integrity="{{ $routeCss.Data.Integrity }}">
+  {{- end }}
 
   {{- partial "seo.html" . }}
 
-  {{- with resources.Get "favicon.svg" }}
-  <link rel="icon" type="image/svg+xml" href="{{ .RelPermalink }}">
+  {{- with resources.Get "images/favicon.svg" }}
+  {{- $favicon := . | minify | fingerprint }}
+  <link rel="icon" type="image/svg+xml" href="{{ $favicon.RelPermalink }}">
   {{- end }}
 
   {{- with site.Home.OutputFormats.Get "rss" }}

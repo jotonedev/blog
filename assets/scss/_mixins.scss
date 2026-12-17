@@ -24,25 +24,3 @@
   outline-offset: $offset;
   border-radius: $radius;
 }
-
-@mixin clamp-lines($lines) {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: $lines;
-  line-clamp: $lines;
-  overflow: hidden;
-}
-
-@mixin truncate {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-// Single-line truncation with matching padding and negative margin so outward
-// focus rings (2px outline + 2px offset) on focusable children aren't clipped.
-@mixin truncate-focus-safe($clearance: 4px) {
-  @include truncate;
-  padding: $clearance;
-  margin: -$clearance;
-}
