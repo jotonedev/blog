@@ -282,8 +282,16 @@
     border-block-start: 1px solid var(--border);
   }
 
-  table {
+  .table-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
     margin-block: 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  table {
+    margin-block: 0;
     border-collapse: collapse;
     inline-size: 100%;
     font-size: 0.92rem;
@@ -293,6 +301,7 @@
       border: 1px solid var(--border);
       padding: 0.5rem 0.75rem;
       text-align: start;
+      overflow-wrap: break-word;
     }
 
     th {

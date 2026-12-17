@@ -16,7 +16,7 @@ enableRobotsTXT        = true
 [module]
   [module.hugoVersion]
     extended = true
-    min = "0.128.0"
+    min = "0.134.0"
 
   [[module.mounts]]
     source = "content"

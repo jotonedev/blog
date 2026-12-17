@@ -1,0 +1,42 @@
+{{- /* Wrap Markdown tables in a keyboard-focusable horizontal scroll region. */ -}}
+<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0">
+  <table
+    {{- range $k, $v := .Attributes }}
+      {{- if $v }}
+        {{- printf " %s=%q" $k (printf "%v" $v) | safeHTMLAttr }}
+      {{- end }}
+    {{- end }}>
+    {{- with .THead }}
+    <thead>
+      {{- range . }}
+        <tr>
+          {{- range . }}
+            <th
+              {{- with .Alignment }}
+                {{- printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
+              {{- end }}>
+              {{- .Text -}}
+            </th>
+          {{- end }}
+        </tr>
+      {{- end }}
+    </thead>
+    {{- end }}
+    {{- with .TBody }}
+    <tbody>
+      {{- range . }}
+        <tr>
+          {{- range . }}
+            <td
+              {{- with .Alignment }}
+                {{- printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
+              {{- end }}>
+              {{- .Text -}}
+            </td>
+          {{- end }}
+        </tr>
+      {{- end }}
+    </tbody>
+    {{- end }}
+  </table>
+</div>
