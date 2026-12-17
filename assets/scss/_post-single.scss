@@ -191,6 +191,10 @@
     margin-block: 1.5rem;
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+    @media print {
+      overflow-x: visible;
+    }
   }
 
   table {

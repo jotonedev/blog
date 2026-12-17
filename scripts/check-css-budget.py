@@ -24,7 +24,7 @@ from pathlib import Path
 ROUTE_BUDGETS: dict[str, int] = {
     "home": 17_850,
     "posts-list": 11_900,
-    "post-single": 15_800,
+    "post-single": 16_050,
     "papers": 13_350,
     "photos": 11_360,
     "404": 11_040,
