@@ -4,7 +4,7 @@
 
 {{- /* Widths generated for the feed. The container is 880px, so 1760 covers a
        2x display; anything wider than the source is skipped rather than upscaled. */ -}}
-{{- $widths := slice 480 880 1320 1760 -}}
+{{- $widths := slice 480 880 1760 -}}
 {{- $sizes := "(max-width: 928px) calc(100vw - 3rem), 880px" -}}
 
 {{- $items := slice -}}
@@ -86,21 +86,19 @@
   {{- range $widths }}{{ if le . $img.Width }}{{ $chosen = $chosen | append . }}{{ end }}{{ end }}
   {{- if not $chosen }}{{ $chosen = slice $img.Width }}{{ end }}
 
-  {{- $avif := slice }}
   {{- $webp := slice }}
+  {{- $main := false }}
   {{- range $chosen }}
-    {{- $a := $img.Resize (printf "%dx avif q70" .) }}
-    {{- $avif = $avif | append (printf "%s %dw" $a.RelPermalink $a.Width) }}
     {{- $w := $img.Resize (printf "%dx webp q85" .) }}
     {{- $webp = $webp | append (printf "%s %dw" $w.RelPermalink $w.Width) }}
+    {{- $main = $w }}
   {{- end }}
-  {{- $fallback := $img.Resize (printf "%dx jpg q85" (index $chosen (sub (len $chosen) 1))) }}
 
   {{- /* Full-size view: a high-quality 2560px rendition, so the original master
          file never has to be published. Pointless when the source is no bigger
          than what the feed already shows. */ -}}
   {{- $full := "" }}
-  {{- if gt $img.Width 880 }}{{ $full = $img.Resize (printf "%dx webp q90" (cond (gt $img.Width 2560) 2560 $img.Width)) }}{{ end }}
+  {{- if gt $img.Width 880 }}{{ $full = $img.Resize (printf "%dx webp q85" (cond (gt $img.Width 2560) 2560 $img.Width)) }}{{ end }}
 
   <figure class="photo-item">
     {{- if $full }}
@@ -109,13 +107,11 @@
     {{- else }}
     <div class="photo-frame">
     {{- end }}
-      <picture>
-        <source type="image/avif" srcset="{{ delimit $avif ", " }}" sizes="{{ $sizes }}">
-        <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
-        <img src="{{ $fallback.RelPermalink }}" alt="{{ $p.alt }}"
-             width="{{ $fallback.Width }}" height="{{ $fallback.Height }}"
-             {{ if eq $i 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
-      </picture>
+      <img src="{{ $main.RelPermalink }}"
+           {{- if gt (len $webp) 1 }} srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}"{{ end }}
+           alt="{{ $p.alt }}"
+           width="{{ $main.Width }}" height="{{ $main.Height }}"
+           {{ if eq $i 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
     {{- if $full }}
     </a>
     {{- else }}

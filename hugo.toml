@@ -67,7 +67,7 @@ enableRobotsTXT        = true
   priority   = 0.5
 
 [imaging]
-  resampleFilter = "Lanczos"
+  resampleFilter = "CatmullRom"
   bgColor        = "#ffffff"
   [imaging.jpeg]
     quality = 85
