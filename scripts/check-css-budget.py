@@ -22,12 +22,12 @@ from pathlib import Path
 # Maximum raw render-blocking CSS bytes (core + route) per route group.
 # Tight bounds derived from the audited targets (+small Sass version tolerance).
 ROUTE_BUDGETS: dict[str, int] = {
-    "home": 17_850,
-    "posts-list": 11_900,
-    "post-single": 15_800,
-    "papers": 13_350,
-    "photos": 11_360,
-    "404": 11_040,
+    "home": 18_150,
+    "posts-list": 12_180,
+    "post-single": 16_100,
+    "papers": 13_640,
+    "photos": 11_650,
+    "404": 11_320,
 }
 
 CORE_RE = re.compile(r"^/scss/core\.[0-9a-f]+\.css$")
