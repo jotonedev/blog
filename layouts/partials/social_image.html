@@ -7,10 +7,11 @@
   one fall back to the site card in assets/ (params.socialCard).
 */ -}}
 
-{{- $card := resources.Get (site.Params.socialCard | default "social-card.jpg") -}}
+{{- $card := resources.Get (site.Params.socialCard | default "images/social-card.jpg") -}}
 {{- $result := dict "url" "" "width" 1200 "height" 630 "alt" site.Title -}}
 {{- with $card -}}
-  {{- $result = dict "url" .Permalink "width" .Width "height" .Height "alt" site.Title -}}
+  {{- $fp := . | fingerprint -}}
+  {{- $result = dict "url" $fp.Permalink "width" .Width "height" .Height "alt" site.Title -}}
 {{- end -}}
 
 {{- with .Params.image -}}
@@ -28,7 +29,8 @@
       {{- end -}}
       {{- $result = dict "url" $card.Permalink "width" $card.Width "height" $card.Height "alt" $.Title -}}
     {{- else -}}
-      {{- $result = dict "url" .Permalink "width" 0 "height" 0 "alt" $.Title -}}
+      {{- $fp := . | fingerprint -}}
+      {{- $result = dict "url" $fp.Permalink "width" 0 "height" 0 "alt" $.Title -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

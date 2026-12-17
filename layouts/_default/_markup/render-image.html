@@ -5,6 +5,8 @@
 {{- $src := .Destination -}}
 {{- $alt := .PlainText | default .Text -}}
 {{- $isRemote := or (hasPrefix $src "http://") (hasPrefix $src "https://") (hasPrefix $src "//") -}}
+{{- $isLcp := and (eq .Ordinal 0) (not .Page.Params.toc) -}}
+{{- $sizes := "(max-width: 800px) calc(100vw - 3rem), 752px" -}}
 
 {{- $img := false -}}
 {{- if not $isRemote -}}
@@ -15,23 +17,69 @@
 
 {{- with .Title }}<figure>{{ end -}}
 {{- with $img -}}
-    {{- $main := . -}}
-    {{- if gt .Width 1280 -}}
-        {{- $capped := .Resize "1280x webp q85" -}}
-        {{- if lt (len $capped.Content) (len .Content) }}{{ $main = $capped }}{{ end -}}
-    {{- end -}}
-    {{- $srcset := slice -}}
-    {{- if gt $main.Width 752 -}}
-        {{- $half := $main.Resize "752x webp q85" -}}
-        {{- if lt (len $half.Content) (len $main.Content) -}}
-            {{- $srcset = slice (printf "%s 752w" $half.RelPermalink) (printf "%s %dw" $main.RelPermalink $main.Width) -}}
+    {{- if eq .MediaType.SubType "svg" -}}
+        {{- $svg := . | minify | fingerprint -}}
+        <img src="{{ $svg.RelPermalink }}" alt="{{ $alt }}" {{ if $isLcp }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+    {{- else if eq .MediaType.SubType "gif" -}}
+        {{- $gif := . | fingerprint -}}
+        <img src="{{ $gif.RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" {{ if $isLcp }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+    {{- else -}}
+        {{- $orig := . -}}
+        {{- $main := . -}}
+        {{- $resized := false -}}
+        {{- if or (gt .Width 1280) (ne .MediaType.SubType "webp") -}}
+            {{- $targetW := cond (gt .Width 1280) 1280 .Width -}}
+            {{- $converted := .Resize (printf "%dx webp q85" $targetW) -}}
+            {{- if lt (len $converted.Content) (len .Content) -}}
+                {{- $main = $converted -}}
+                {{- $resized = true -}}
+            {{- end -}}
         {{- end -}}
+        {{- $mainAsset := cond $resized $main ($main | fingerprint) -}}
+        {{- $half := false -}}
+        {{- $srcset := slice -}}
+        {{- if gt $main.Width 752 -}}
+            {{- $cand := $main.Resize "752x webp q85" -}}
+            {{- if lt (len $cand.Content) (len $main.Content) -}}
+                {{- $half = $cand -}}
+                {{- $srcset = slice (printf "%s 752w" $half.RelPermalink) (printf "%s %dw" $mainAsset.RelPermalink $main.Width) -}}
+            {{- end -}}
+        {{- end -}}
+        {{- $avifSrcset := slice -}}
+        {{- $avifSingle := "" -}}
+        {{- $avifMain := $orig.Resize (printf "%dx avif q70" $main.Width) -}}
+        {{- if lt (len $avifMain.Content) (len $main.Content) -}}
+            {{- if $half -}}
+                {{- $avifHalf := $orig.Resize "752x avif q70" -}}
+                {{- if lt (len $avifHalf.Content) (len $half.Content) -}}
+                    {{- $avifSrcset = slice (printf "%s 752w" $avifHalf.RelPermalink) (printf "%s %dw" $avifMain.RelPermalink $avifMain.Width) -}}
+                {{- end -}}
+            {{- else if gt $main.Width 752 -}}
+                {{- $avifHalf := $orig.Resize "752x avif q70" -}}
+                {{- if and (lt (len $avifHalf.Content) (len $main.Content)) (lt (len $avifHalf.Content) (len $avifMain.Content)) -}}
+                    {{- $avifSrcset = slice (printf "%s 752w" $avifHalf.RelPermalink) (printf "%s %dw" $avifMain.RelPermalink $avifMain.Width) -}}
+                {{- else -}}
+                    {{- $avifSingle = $avifMain.RelPermalink -}}
+                {{- end -}}
+            {{- else -}}
+                {{- $avifSingle = $avifMain.RelPermalink -}}
+            {{- end -}}
+        {{- end -}}
+        {{- $usePicture := or (gt (len $avifSrcset) 0) (ne $avifSingle "") -}}
+        {{- if $usePicture }}<picture>
+            {{- if gt (len $avifSrcset) 0 }}
+            <source type="image/avif" srcset="{{ delimit $avifSrcset ", " }}" sizes="{{ $sizes }}">
+            {{- else }}
+            <source type="image/avif" srcset="{{ $avifSingle }}">
+            {{- end }}
+        {{- end }}
+        <img src="{{ $mainAsset.RelPermalink }}"
+            {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}"{{ end }}
+             width="{{ $main.Width }}" height="{{ $main.Height }}"
+             alt="{{ $alt }}" {{ if $isLcp }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+        {{- if $usePicture }}</picture>{{ end -}}
     {{- end -}}
-    <img src="{{ $main.RelPermalink }}"
-        {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="(max-width: 800px) calc(100vw - 3rem), 752px"{{ end }}
-         width="{{ $main.Width }}" height="{{ $main.Height }}"
-         alt="{{ $alt }}" loading="lazy" decoding="async">
 {{- else -}}
-    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    <img src="{{ $src }}" alt="{{ $alt }}" {{ if $isLcp }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async" referrerpolicy="no-referrer">
 {{- end -}}
 {{- with .Title }}<figcaption>{{ . }}</figcaption></figure>{{ end -}}
