@@ -124,10 +124,43 @@ Also, here is a screenshot from my webcam:
 
 ![Screenshot of the fluidd interface showing the webcam widget](/images/posts/neptune-webcam-setup/fluidd-homepage.webp)
 
-I used a generic webcam I had lying aroun. Its quality is pretty bad, but I can live with it.
+I used a generic webcam I had lying around. Its quality is pretty bad, but I can live with it.
 To mount it, I printed this model: [https://www.thingiverse.com/thing:6463296](https://www.thingiverse.com/thing:6463296).
 
 ![Photo of the 3d printer with the webcam attached](/images/posts/neptune-webcam-setup/3d-printer.webp)
 
 I hope this guide was helpful!
 Bye!
+
+## Update (2026-12-19): Fixing random webcam disconnects
+
+After running this setup for a while, I noticed that the webcam feed in Fluidd would randomly disappear and only come back after restarting `webcamd`.
+
+### What was happening
+
+Checking the logs turned up two issues happening together:
+
+1. `dmesg` showed repeated resets and disconnects. At the same time, USB autosuspend was enabled.
+2. `mjpg_streamer` would keep running even after the webcam was disconnected.
+
+### The Fix
+
+1. Disable USB autosuspend using `systemd-tmpfiles`:
+```bash
+sudo tee /etc/tmpfiles.d/usb-autosuspend.conf >/dev/null <<'EOF'
+w /sys/module/usbcore/parameters/autosuspend - - - - -1
+EOF
+sudo systemd-tmpfiles --create /etc/tmpfiles.d/usb-autosuspend.conf
+```
+
+2. Reboot the printer:
+```bash
+sudo reboot
+```
+
+3. Verify:
+```bash
+cat /sys/module/usbcore/parameters/autosuspend  # should output: -1
+```
+
+The fix can be reverted at any time by removing `/etc/tmpfiles.d/usb-autosuspend.conf` and rebooting.
