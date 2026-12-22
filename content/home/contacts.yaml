@@ -8,5 +8,8 @@ contacts:
   - platform: LinkedIn
     url: https://www.linkedin.com/in/john-toniutti/
 
+  - platform: ORCID
+    url: https://orcid.org/0009-0002-1679-1444
+
   - platform: GPG
     url: /gpg/
