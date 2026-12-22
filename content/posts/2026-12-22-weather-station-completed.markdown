@@ -21,7 +21,7 @@ I also ended up making quite a few changes during assembly as I ran into issues 
 ## Microservice system improvements
 
 On the monitoring side, I moved all control-node diagnostic telemetry out of DuckDB and into VictoriaMetrics instead. That keeps frequent health metrics (like radio signal, resets, and sensor faults) from bloating the weather database, and VictoriaMetrics is a lightweight, Prometheus-compatible store that needs very little memory and disk.
-To plot actual weather history alongside health metrics, I also exposed a read-only PostgreSQL wire endpoint from the `database` service so Grafana can query DuckDB directly.
+To plot actual weather history alongside health metrics, I also exposed a read-only PostgreSQL wire endpoint from the database service so Grafana can query DuckDB directly.
 
 From there I consolidated the station dashboards and configured Grafana email alerts through Mailgun SMTP. The alert rules cover:
 
