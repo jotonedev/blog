@@ -1,6 +1,6 @@
 ---
 title: "Weather Station - Update"
-date: 2026-12-22T12:35:00+01:00
+date: 2026-12-22T12:00:00+01:00
 description: "Update on Oasi, my custom-built weather station: monitoring and alerts, forecasting tweaks, redesigned 3D-printed mounts, solar power, and ESP32-S3 firmware fixes."
 image: /images/posts/2026-12-22-weather-station-completed/station-deployment.jpg
 tags:
