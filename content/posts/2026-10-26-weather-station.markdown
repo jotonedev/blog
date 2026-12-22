@@ -22,7 +22,7 @@ The codename for this project is "Oasi".
 
 I wanted to challenge myself with a microservice architecture because I had never used one in personal projects.
 
-![System architecture](/images/posts/2026-10-26-weather-station/architecture.png)
+![System architecture](/images/posts/2026-10-26-weather-station/architecture.svg)
 
 The infrastructure runs across two environments. Most services run on premises on a k3s cluster built from Raspberry Pi boards. The inference workload requires more compute, so it runs on an Oracle Cloud virtual machine with two ARM cores and 12 GB of memory.
 
