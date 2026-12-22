@@ -27,8 +27,8 @@
         {{- $orig := . -}}
         {{- $main := . -}}
         {{- $resized := false -}}
-        {{- if or (gt .Width 1280) (ne .MediaType.SubType "webp") -}}
-            {{- $targetW := cond (gt .Width 1280) 1280 .Width -}}
+        {{- if or (gt .Width 1600) (ne .MediaType.SubType "webp") -}}
+            {{- $targetW := cond (gt .Width 1600) 1600 .Width -}}
             {{- $converted := $orig.Resize (printf "%dx webp q90" $targetW) -}}
             {{- if lt (len $converted.Content) (len .Content) -}}
                 {{- $main = $converted -}}
@@ -43,10 +43,22 @@
                 {{- $srcset = slice (printf "%s 752w" $cand.RelPermalink) (printf "%s %dw" $mainAsset.RelPermalink $main.Width) -}}
             {{- end -}}
         {{- end -}}
+        {{- $full := false -}}
+        {{- if gt $orig.Width 752 -}}
+            {{- if and (le $orig.Width 2560) (eq $orig.MediaType.SubType "webp") -}}
+                {{- $full = $orig | fingerprint -}}
+            {{- else -}}
+                {{- $fullTargetW := cond (gt $orig.Width 2560) 2560 $orig.Width -}}
+                {{- $fullCand := $orig.Resize (printf "%dx webp q90" $fullTargetW) -}}
+                {{- $full = cond (lt (len $fullCand.Content) (len $orig.Content)) $fullCand ($orig | fingerprint) -}}
+            {{- end -}}
+        {{- end -}}
+        {{- with $full }}<a class="post-image-link" href="{{ .RelPermalink }}" target="_blank" rel="noopener" aria-label="Open full-size image{{ with $alt }}: {{ . }}{{ end }} in a new tab">{{ end -}}
         <img src="{{ $mainAsset.RelPermalink }}"
             {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}"{{ end }}
              width="{{ $main.Width }}" height="{{ $main.Height }}"
              alt="{{ $alt }}" {{ if $isLcp }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+        {{- with $full }}</a>{{ end -}}
     {{- end -}}
 {{- else -}}
     <img src="{{ $src }}" alt="{{ $alt }}" {{ if $isLcp }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async" referrerpolicy="no-referrer">
