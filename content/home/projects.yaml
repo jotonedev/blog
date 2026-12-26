@@ -1,4 +1,11 @@
 projects:
+  - title: "RESTberus"
+    description: "Kubernetes-based infrastructure for the assessment of REST API fuzzers against microservice architectures."
+    url: https://github.com/RESTberus
+    banner: /images/projects/restberus.webp
+    tags:
+      - Python
+
   - title: "Oasi"
     description: "A weather station with 3D-printed enclosures and a microservice backend for storage, forecasting and visualization."
     url: https://github.com/jotonedev/weather-station
@@ -25,13 +32,7 @@ projects:
       - Python
       - Tool
 
-  - title: "RESTberus"
-    description: "Kubernetes-based infrastructure for the assessment of REST API fuzzers against microservice architectures."
-    url: https://github.com/RESTberus
-    banner: /images/projects/restberus.webp
-    tags:
-      - Python
-      - Tool
+
 
   - title: "ctftime_api"
     description: "A Python library for interacting with the CTFtime API."
